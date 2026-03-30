@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Perfect Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-logo" onclick="goToGallery()">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
+    </div>
+    <span><em>Resume Builder</em></span>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- =================== SCREEN: GALLERY =================== -->
+<div id="screen-gallery" class="screen active">
+  <div class="gallery-hero">
+    <h1>Choose Your Resume Template</h1>
+    <p>Pick a design that fits your style — you can change it anytime.</p>
+  </div>
+
+  <div class="gallery-filters">
+    <span class="filter-label">Filter by</span>
+    <select class="filter-select" id="filter-headshot" onchange="applyFilters()">
+      <option value="all">All</option>
+      <option value="headshot">Headshot</option>
+      <option value="no-headshot">No Headshot</option>
+    </select>
+    <select class="filter-select" id="filter-columns" onchange="applyFilters()">
+      <option value="all">All Columns</option>
+      <option value="single">Single Column</option>
+      <option value="two">Two Columns</option>
+    </select>
+    <span class="color-label">Color</span>
+    <div class="color-filters">
+      <div class="color-dot active" data-color-key="white"    style="background:#f8f9fa;border:2px solid #dee2e6;" title="White"></div>
+      <div class="color-dot"        data-color-key="black"    style="background:#212529;" title="Black"></div>
+      <div class="color-dot"        data-color-key="gray"     style="background:#868e96;" title="Gray"></div>
+      <div class="color-dot"        data-color-key="blue"     style="background:#1971c2;" title="Blue"></div>
+      <div class="color-dot"        data-color-key="darkblue" style="background:#1864ab;" title="Dark Blue"></div>
+      <div class="color-dot"        data-color-key="teal"     style="background:#0c8599;" title="Teal"></div>
+      <div class="color-dot"        data-color-key="green"    style="background:#2f9e44;" title="Green"></div>
+      <div class="color-dot"        data-color-key="orange"   style="background:#e67700;" title="Orange"></div>
+      <div class="color-dot"        data-color-key="red"      style="background:#c92a2a;" title="Red"></div>
+    </div>
+  </div>
+
+  <div class="gallery-count" id="gallery-count">All templates</div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</div>
+
+<!-- =================== SCREEN: BUILDER =================== -->
+<div id="screen-builder" class="screen">
+
+  <!-- Sidebar -->
+  <div class="builder-sidebar">
+    <div class="sidebar-logo" onclick="goToGallery()">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
+      </div>
+      <span><em>Resume Builder</em></span>
+    </div>
+    <div class="sidebar-steps">
+      <div class="sidebar-step completed" id="step-nav-1" onclick="goToStep(1)">
+        <div class="step-indicator">✓</div><span class="step-label">Header</span>
+      </div>
+      <div class="sidebar-step active" id="step-nav-2" onclick="goToStep(2)">
+        <div class="step-indicator">2</div><span class="step-label">Experience</span>
+      </div>
+      <div class="sidebar-step" id="step-nav-3" onclick="goToStep(3)">
+        <div class="step-indicator">3</div><span class="step-label">Education</span>
+      </div>
+      <div class="sidebar-step" id="step-nav-4" onclick="goToStep(4)">
+        <div class="step-indicator">4</div><span class="step-label">Skills</span>
+      </div>
+      <div class="sidebar-step" id="step-nav-5" onclick="goToStep(5)">
+        <div class="step-indicator">5</div><span class="step-label">Summary</span>
+      </div>
+      <div class="sidebar-step" id="step-nav-6" onclick="goToStep(6)">
+        <div class="step-indicator">6</div><span class="step-label">Additional</span>
+      </div>
+      <div class="sidebar-step" id="step-nav-7" onclick="goToStep(7)">
+        <div class="step-indicator">7</div><span class="step-label">Download</span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      Resume v3.0<br>
+    </div>
+  </div>
+
+  <!-- Main builder area -->
+  <div class="builder-main" id="builder-main">
+
+    <!-- Form Side -->
+    <div class="builder-form-side" id="builder-form-side">
+
+      <!-- STEP 1: Header -->
+      <div class="form-step active" id="form-step-1">
+        <div class="step-header fade-up">
+          <div class="step-title">Personal Info</div>
+          <div class="step-subtitle">Let's start with the basics — your name and contact details.</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label">First Name <span class="req">*</span></label>
+            <div class="input-with-check">
+              <input class="form-input" id="firstName" type="text" placeholder="Rahul"
+                oninput="validateField(this);updatePreview()">
+              <div class="input-check">✓</div>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Last Name <span class="req">*</span></label>
+            <div class="input-with-check">
+              <input class="form-input" id="lastName" type="text" placeholder="Sharma"
+                oninput="validateField(this);updatePreview()">
+              <div class="input-check">✓</div>
+            </div>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Professional Headline</label>
+            <input class="form-input" id="headline" type="text"
+              placeholder="e.g. Senior Software Engineer | Full Stack Developer"
+              oninput="updatePreview()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Email <span class="req">*</span></label>
+            <div class="input-with-check">
+              <input class="form-input" id="email" type="email" placeholder="rahul@example.com"
+                oninput="validateEmail(this);updatePreview()">
+              <div class="input-check">✓</div>
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Phone</label>
+            <input class="form-input" id="phone" type="tel" placeholder="+91 98765 43210"
+              oninput="updatePreview()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">City</label>
+            <input class="form-input" id="city" type="text" placeholder="Mumbai"
+              oninput="updatePreview()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Country</label>
+            <input class="form-input" id="country" type="text" placeholder="India"
+              oninput="updatePreview()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">LinkedIn</label>
+            <input class="form-input" id="linkedin" type="text" placeholder="linkedin.com/in/yourname"
+              oninput="updatePreview()">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Website / Portfolio</label>
+            <input class="form-input" id="website" type="text" placeholder="yoursite.com"
+              oninput="updatePreview()">
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Experience -->
+      <div class="form-step" id="form-step-2">
+        <div class="step-header fade-up">
+          <div class="step-title">Work Experience</div>
+          <div class="step-subtitle">Add your work history, starting with the most recent position.</div>
+        </div>
+        <div id="jobs-container"></div>
+        <button class="btn-add-entry" onclick="addJob()">
+          <span style="font-size:20px;line-height:1;">+</span> Add Work Experience
+        </button>
+      </div>
+
+      <!-- STEP 3: Education -->
+      <div class="form-step" id="form-step-3">
+        <div class="step-header fade-up">
+          <div class="step-title">Education</div>
+          <div class="step-subtitle">List your academic background and qualifications.</div>
+        </div>
+        <div id="education-container"></div>
+        <button class="btn-add-entry" onclick="addEducation()">
+          <span style="font-size:20px;line-height:1;">+</span> Add Education
+        </button>
+      </div>
+
+      <!-- STEP 4: Skills -->
+      <div class="form-step" id="form-step-4">
+        <div class="step-header fade-up">
+          <div class="step-title">Skills</div>
+          <div class="step-subtitle">Add your top skills. These will appear on your resume.</div>
+        </div>
+        <div class="skills-container" id="skills-container"></div>
+        <div class="skill-input-row">
+          <input class="form-input" id="skill-input" type="text" placeholder="e.g. Python, Project Management, Figma"
+            onkeydown="if(event.key==='Enter'){addSkill();}">
+          <button class="btn-add-skill" onclick="addSkill()">Add</button>
+        </div>
+        <div style="margin-top:14px;font-size:12px;color:var(--gray-500);font-weight:500;">
+          Suggested: <span style="color:var(--blue);cursor:pointer;font-weight:700;" onclick="addSuggestedSkills()">
+            Communication · Leadership · Problem Solving · MS Office · Teamwork
+          </span>
+        </div>
+      </div>
+
+      <!-- STEP 5: Summary -->
+      <div class="form-step" id="form-step-5">
+        <div class="step-header fade-up">
+          <div class="step-title">Professional Summary</div>
+          <div class="step-subtitle">Write 2–3 sentences showcasing your strengths and career goals.</div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Summary</label>
+          <textarea class="form-textarea" id="summary" rows="6"
+            placeholder="Customer-focused professional with solid understanding of…"
+            oninput="updatePreview()" onblur="autoPolishSummary()" style="min-height:160px;"></textarea>
+          <div id="summary-polish-status" style="display:none;font-size:11px;color:var(--gray-500);margin-top:6px;font-weight:500;">✨ Polishing your summary...</div>
+        </div>
+      </div>
+
+      <!-- STEP 6: Additional Details -->
+      <div class="form-step" id="form-step-6">
+        <div class="step-header fade-up">
+          <div class="step-title">Additional Details</div>
+          <div class="step-subtitle">Add certifications, projects, languages, and more.</div>
+        </div>
+        <div id="additional-container">
+          <div class="finalize-section">
+            <h3>Languages</h3>
+            <div id="languages-list"></div>
+            <button class="btn-add-entry" style="margin-top:12px" onclick="addLanguage()">
+              <span style="font-size:20px;line-height:1;">+</span> Add language
+            </button>
+          </div>
+          <div class="finalize-section">
+            <h3>Certifications</h3>
+            <div id="certifications-list"></div>
+            <button class="btn-add-entry" style="margin-top:12px" onclick="addCertification()">
+              <span style="font-size:20px;line-height:1;">+</span> Add certification
+            </button>
+          </div>
+          <div class="finalize-section">
+            <h3>Projects</h3>
+            <div id="projects-list"></div>
+            <button class="btn-add-entry" style="margin-top:12px" onclick="addProject()">
+              <span style="font-size:20px;line-height:1;">+</span> Add project
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7: Finalize & Download -->
+      <div class="form-step" id="form-step-7">
+        <div class="step-header fade-up">
+          <div class="step-title">Download Resume</div>
+          <div class="step-subtitle">Review your information and download your resume.</div>
+        </div>
+
+        <div class="finalize-section">
+          <h3>Summary Check</h3>
+          <div class="finalize-row"><span class="finalize-key">Name</span><span class="finalize-val" id="final-name">—</span></div>
+          <div class="finalize-row"><span class="finalize-key">Email</span><span class="finalize-val" id="final-email">—</span></div>
+          <div class="finalize-row"><span class="finalize-key">Phone</span><span class="finalize-val" id="final-phone">—</span></div>
+          <div class="finalize-row"><span class="finalize-key">Location</span><span class="finalize-val" id="final-location">—</span></div>
+          <div class="finalize-row"><span class="finalize-key">Experience</span><span class="finalize-val" id="final-exp">—</span></div>
+          <div class="finalize-row"><span class="finalize-key">Skills</span><span class="finalize-val" id="final-skills">—</span></div>
+        </div>
+
+        <div class="finalize-section">
+          <h3>Export Resume</h3>
+          <p style="font-size:13px;color:var(--gray-500);margin-bottom:20px;font-weight:500;line-height:1.6;">
+            Download your polished resume as a high-quality PDF with selectable text and clickable links — ATS-friendly and universally accepted.
+          </p>
+          <div class="export-buttons">
+            <button class="btn-export btn-export-pdf" onclick="exportPDF()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Download PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="finalize-section">
+          <h3>Other Options</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn-export" style="border:2px solid var(--red);color:var(--red);background:white;flex:0;" onclick="resetAll()">
+              🗑️ Reset All
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /builder-form-side -->
+
+    <!-- Preview Side -->
+    <div class="builder-preview-side">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar-left">
+          <div class="preview-live-dot"></div>
+          Live Preview
+        </div>
+        <button class="change-template-btn" onclick="goToGallery()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Change Template
+        </button>
+      </div>
+      <div class="preview-area" id="preview-area">
+        <div class="preview-paper-outer" id="preview-paper-outer">
+          <div class="preview-scale-wrap" id="preview-scale-wrap">
+            <iframe id="preview-iframe" scrolling="no" title="Resume Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /builder-main -->
+
+  <!-- Builder Nav Footer -->
+  <div class="builder-nav-footer">
+    <button class="btn-back-nav" onclick="prevStep()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </button>
+    <span class="step-counter" id="step-counter">Step 1 of 7</span>
+    <button class="btn-continue" id="btn-next" onclick="nextStep()">Continue →</button>
+  </div>
+</div><!-- /screen-builder -->
+
+<!-- ── Built-in templates (one file per template) ── -->
+<script src="templates/classic-elegant.js"></script>
+<script src="templates/modern-professional.js"></script>
+<script src="templates/executive-gold.js"></script>
+<script src="templates/clean-minimal.js"></script>
+<script src="templates/timeline-pro.js"></script>
+<script src="templates/elegant-serif.js"></script>
+
+<!-- ADD NEW TEMPLATES HERE ↑ (before templates-core.js) -->
+
+<!-- ── Core: palette, helpers, TEMPLATES getter ── -->
+<script src="templates-core.js"></script>
+
+<!-- ── App logic ── -->
+<script src="main.js"></script>
+</body>
+</html>
